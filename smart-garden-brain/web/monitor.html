@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251f">
+  <title>Quan sát cây ớt · Plant Monitor</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/theme.css?v=garden7">
+  <link rel="stylesheet" href="/style.css?v=garden11">
+  <script src="/workspace.js?v=20261218" defer></script>
+  <script src="/monitor.js?v=garden11" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-symbol" aria-hidden="true"></span><div><strong>PLANT MONITOR</strong></div></div>
+      <div class="top-right"><button id="demoToggle" disabled class="demo-toggle" aria-pressed="false">▶ Mô phỏng tình huống</button><button type="button" popovertarget="source" id="cameraBadge" class="badge">Camera · đang kết nối</button><button type="button" popovertarget="boardInfo" id="deviceBadge" class="badge">ESP32-S3 · chưa kết nối</button><time id="updatedAt">—</time></div>
+    </header>
+
+
+<main class="dashboard"><div class="page-heading"><div><h1>Quan sát <em>cây ớt</em></h1></div><div class="stage"><span>Giai đoạn quan sát</span><strong id="growthStage">Chưa xác định</strong></div></div><nav class="workspace-tabs" role="tablist" aria-label="Dashboard">
+<button id="tab-observe" role="tab" aria-selected="true" aria-controls="observe" data-tab="observe">Quan sát</button>
+<button id="tab-control" role="tab" aria-selected="false" aria-controls="devices" data-tab="devices" tabindex="-1">Điều khiển</button>
+<button id="tab-care" role="tab" aria-selected="false" aria-controls="care" data-tab="care" tabindex="-1">Chăm sóc <span id="careTabCount" class="tab-count" hidden></span></button>
+<button id="tab-history" role="tab" aria-selected="false" aria-controls="gardenHistory" data-tab="gardenHistory" tabindex="-1">Lịch sử</button>
+</nav>
+<div id="tour" class="simulation-toolbar" role="region" aria-label="Mô phỏng tình huống" hidden>
+  <div class="simulation-heading">
+    <strong>TÌNH HUỐNG MÔ PHỎNG</strong>
+    <span id="tourStep" aria-live="polite"></span>
+  </div>
+  <label for="simulationSelect">Chọn tình huống</label>
+  <select id="simulationSelect">
+    <option value="" selected disabled>Chọn để tăng dần và chạy tự động</option>
+    <option value="stable">Điều kiện ổn định</option>
+    <option value="dry-soil">Đất khô</option>
+    <option value="hot-air">Nhiệt độ cao</option>
+    <option value="humid-air">Không khí ẩm, cần kiểm tra lá</option>
+    <option value="low-light">Ánh sáng thấp, ảnh mờ</option>
+    <option value="combined-stress">Đất khô và nóng</option>
+  </select>
+  <p id="simulationNotice">Camera vẫn trực tiếp. Chọn tình huống để số đo tăng dần từ môi trường hiện tại và bơm/quạt tự chạy theo Brain.</p>
+  <p id="simulationStatus" role="status" aria-live="polite"></p>
+</div>
+<div class="workspace-pages">
+<section id="observe" class="workspace-page observation" role="tabpanel" aria-labelledby="tab-observe" tabindex="0"><section class="camera-panel" aria-labelledby="cameraTitle">
+          <div class="panel-head"><div><h2 id="cameraTitle">Camera trực tiếp</h2></div><span id="frameCount" class="mono">—</span></div>
+
+          <div class="camera-view"><img id="cameraImage" alt="Ảnh camera cây ớt; các vùng nhận diện được phủ mask màu và ghi tên lớp" hidden><div id="cameraEmpty" class="camera-empty"><span class="reticle" aria-hidden="true"></span><strong>Đang chờ khung hình</strong></div><span id="cameraLive" class="live-mark">ĐANG CHỜ CAMERA</span></div>
+          <div class="camera-bottom">
+            <span id="quality">Chưa có hình ảnh</span>
+            <a id="snapshot" href="/snapshot.png" download hidden>Tải ảnh gốc</a>
+          </div>
+          <div id="classLegend" class="legend" aria-label="Các lớp được nhận diện" hidden></div>
+
+
+</section>
+<aside class="priority" aria-labelledby="priorityTitle">
+  <h2 id="priorityTitle">Đang kết nối</h2>
+  <p id="priorityText">Đang kiểm tra camera và cảm biến.</p>
+  <div id="simulationAction" class="simulation-action" hidden>
+    <span>Đề xuất từ logic Brain</span>
+    <strong id="simulationMotor"></strong>
+    <p id="simulationScore"></p>
+    <p id="simulationRules"></p>
+    <p id="simulationRuntime"></p>
+  </div>
+  <div id="simulationAdvice" class="simulation-advice" hidden><strong>Brain theo môi trường trực tiếp</strong><ul></ul></div>
+  <button id="seeCare">Xem chăm sóc →</button>
+</aside>
+<aside class="environment" aria-labelledby="environmentTitle"><div class="panel-head"><div><h2 id="environmentTitle">Môi trường</h2></div></div>
+
+          <div class="reading"><span>Nhiệt độ</span><strong id="temperature">—</strong></div>
+          <div class="reading"><span>Độ ẩm không khí</span><strong id="humidity">—</strong></div>
+          <div class="reading"><span>Ánh sáng</span><strong id="lux">—</strong></div>
+          <div class="reading"><span>Độ ẩm đất</span><strong id="soil">—</strong></div>
+        </aside>
+<div class="season-summary"><div class="season-top"><div><h3 id="seasonPhase">Chưa đủ ảnh để xác định</h3></div><strong id="ripeShare">—</strong></div>
+            <div class="fruit-counts"><div><span>Hoa</span><strong id="flowerCount">—</strong></div><div><span>Trái xanh</span><strong id="unripeCount">—</strong></div><div><span>Chuyển màu</span><strong id="turningCount">—</strong></div><div><span>Trái chín</span><strong id="ripeCount">—</strong></div></div>
+
+          </div></section>
+<section id="devices" class="workspace-page focused-page" role="tabpanel" aria-labelledby="tab-control" tabindex="0" hidden><section class="control-panel" aria-labelledby="controlTitle"><div class="panel-head"><div><h2 id="controlTitle">Bơm và quạt</h2></div></div>
+          <div class="control-body"><p id="controlHelp"></p><div class="mode-switch" role="group" aria-label="Chế độ điều khiển"><button id="manualMode" type="button" data-mode="manual" aria-pressed="true">Thủ công</button><button id="autoMode" type="button" data-mode="auto" aria-pressed="false">Bật tự động</button></div>
+
+            <div class="motor-state"><span id="stationModel">ESP32-S3</span><strong id="motorState">Chưa kết nối</strong></div>
+            <div class="motor-actions"><button id="pumpButton" type="button" data-action="pump" disabled>Bơm nước · 2 giây</button><button id="fanButton" type="button" data-action="fan" disabled>Quạt · 2 giây</button>
+              <button id="nutrientButton" type="button" data-action="nutrient" disabled>Bơm dinh dưỡng · 2 giây</button>
+            </div>
+            <dl class="device-status" aria-live="polite">
+              <dt>Bơm nước</dt><dd id="pumpState">Chưa kết nối</dd>
+              <dt>Bơm dinh dưỡng</dt><dd id="nutrientState">Chưa kết nối</dd>
+              <dt>Quạt</dt><dd id="fanState">Chưa kết nối</dd>
+            </dl>
+            <button id="offButton" class="off-button" type="button" data-action="off" disabled>Tắt tất cả · về thủ công</button>
+            <p id="controlNotice" class="control-notice" role="status" hidden></p>
+
+          </div></section></section>
+<section id="care" class="workspace-page" role="tabpanel" aria-labelledby="tab-care" tabindex="0" hidden><div class="lower-grid"><section class="report" aria-labelledby="alertTitle"><div class="panel-head"><div><h2 id="alertTitle">Điều cần kiểm tra</h2></div><span id="alertCount" class="count">0</span></div><div id="alerts" class="report-list"><p class="empty-copy">Chưa có cảnh báo.</p></div></section>
+      <section class="report" aria-labelledby="careTitle"><div class="panel-head"><div><h2 id="careTitle">Gợi ý tiếp theo</h2></div></div><div id="advice" class="report-list"><p class="empty-copy">Gợi ý sẽ xuất hiện khi có đủ dữ liệu.</p></div></section></div></section>
+<section id="gardenHistory" class="workspace-page" role="tabpanel" aria-labelledby="tab-history" tabindex="0" hidden>
+  <div class="history-grid">
+    <div>
+      <div class="history-heading"><h2>Diễn biến của cây và môi trường</h2>
+        <label for="historyRange">Khoảng xem
+          <select id="historyRange"><option value="hour">1 giờ</option><option value="day">1 ngày</option><option value="week" selected>1 tuần</option><option value="month">1 tháng</option><option value="year">1 năm</option></select>
+        </label></div>
+      <p>Hoa và trái cao nhất trong từng khoảng. Cảm biến lấy trung bình; chỗ trống là lúc chưa có số đo.</p>
+      <div id="trends"></div>
+    </div>
+    <section class="journal">
+      <h2>Nhật ký trong khoảng đã chọn</h2>
+      <select id="eventFilter" aria-label="Lọc nhật ký">
+        <option value="">Tất cả sự kiện</option><option value="warning">Cảnh báo</option><option value="action">Hoạt động</option>
+      </select>
+      <div id="eventRows"></div>
+    </section>
+  </div>
+</section>
+<section popover id="boardInfo" class="status-panel" aria-labelledby="boardTitle">
+  <div class="panel-head"><h2 id="boardTitle">ESP32-S3</h2><button popovertarget="boardInfo" popovertargetaction="hide" aria-label="Đóng">×</button></div>
+  <p id="boardLink"></p><p id="boardSensor"></p><p id="boardMode"></p>
+  <button id="openDevices">Xem bơm và quạt</button>
+</section>
+<section popover id="source" class="status-panel" aria-labelledby="sourceTitle">
+  <div class="panel-head"><h2 id="sourceTitle">Nguồn camera</h2><button popovertarget="source" popovertargetaction="hide" aria-label="Đóng">×</button></div>
+  <p id="activeCamera"></p>
+  <form id="cameraSourceForm" class="camera-source">
+            <div class="camera-source-fields">
+              <label>Loại nguồn<select id="cameraSourceType"><option value="index">Webcam trên máy tính</option><option value="url">Camera IP / RTSP</option></select></label>
+              <label id="cameraIndexField">Chỉ số webcam<select id="cameraIndex"><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label>
+              <label id="cameraUrlField" hidden>URL luồng camera<input id="cameraUrl" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="rtsp://... hoặc http://..."></label>
+              <button id="switchCamera" type="submit">Chuyển camera</button>
+            </div>
+            <p id="cameraSourceStatus" role="status" hidden></p>
+          </form></section>
+</div></main>
+  </div>
+</body>
+</html>

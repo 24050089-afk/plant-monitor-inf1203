@@ -1,0 +1,9 @@
+.lan-token
+__pycache__/
+*.pyc
+*.cache
+/.venv*/
+/.yolo-config/
+/logs/
+/runs/
+.esp32-key

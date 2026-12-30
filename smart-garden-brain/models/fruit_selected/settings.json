@@ -1,0 +1,18 @@
+{
+  "model": "v5",
+  "size": 800,
+  "threshold": 0.3,
+  "images": 45,
+  "green_gt": 67,
+  "red_gt": 85,
+  "green_pred": 69,
+  "red_pred": 82,
+  "green_tp": 55,
+  "red_tp": 79,
+  "green_f1": 0.8088235294117647,
+  "red_f1": 0.9461077844311377,
+  "macro_f1": 0.8774656569214512,
+  "mae": 0.6,
+  "exact": 21,
+  "sha256": "aba3bd70c70b5a6eb36c3ea59e6bc48e923cddf6a849cbf6022fe57a97b5b8de"
+}

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251f">
+  <title>Duyệt ảnh học · Plant Monitor</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/theme.css?v=tabs4">
+  <link rel="stylesheet" href="/learning/style.css?v=tabs4">
+  <script src="/workspace.js?v=20261218" defer></script>
+  <script src="/learning/app.js?v=20261218" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="back" href="/">← Quan sát cây</a>
+    <div><h1>Ảnh cần duyệt</h1></div>
+    <span id="autoState" class="auto-state">Đang kiểm tra hàng đợi…</span>
+  </header>
+  <main class="learning-workspace" data-active-pane="image"><nav class="workspace-tabs" role="tablist" aria-label="Duyệt ảnh và huấn luyện">
+<button id="tab-review" role="tab" data-tab="learning-review" aria-controls="learning-review" aria-selected="true">Duyệt ảnh</button>
+<button id="tab-train" role="tab" data-tab="learning-train" aria-controls="learning-train" aria-selected="false" tabindex="-1">Huấn luyện</button>
+</nav>
+<nav class="pane-tabs" aria-label="Không gian duyệt ảnh">
+<button type="button" data-show-pane="queue" aria-pressed="false">Hàng đợi</button>
+<button type="button" data-show-pane="image" aria-pressed="true">Ảnh</button>
+<button type="button" data-show-pane="labels" aria-pressed="false">Nhãn</button>
+</nav><div class="learning-pages"><section id="learning-review" class="learning-page layout" role="tabpanel" aria-labelledby="tab-review">
+    <aside class="queue" data-pane="queue" aria-label="Hàng đợi ảnh">
+      <div class="queue-head"><h2>Hàng đợi</h2><strong id="queueCount">—</strong></div>
+      <label class="field">Hiển thị
+        <select id="filter"><option value="pending">Chờ duyệt</option><option value="approved">Đã duyệt</option><option value="rejected">Đã loại</option></select>
+      </label>
+
+      <div id="items" class="items" role="list"><p class="empty">Đang tải ảnh…</p></div>
+      <button id="capture" class="capture" type="button">Lưu khung camera hiện tại</button>
+
+    </aside>
+
+    <section class="image-panel" data-pane="image" aria-labelledby="imageTitle">
+      <div class="image-head"><div><h2 id="imageTitle">Chọn một ảnh</h2></div><span id="imageState">—</span></div>
+      <div class="image-stage" id="imageStage">
+        <div id="imageWrap" class="image-wrap" hidden><img id="photo" alt="Ảnh cây trồng cần duyệt"><canvas id="overlay" aria-label="Mask trên ảnh; nhấp để chọn mask"></canvas></div>
+        <p id="imageEmpty">Chọn ảnh để duyệt.</p>
+      </div>
+      <div class="drawing-tools">
+        <button id="draw" type="button" disabled>Vẽ mask mới</button>
+        <button id="finish" type="button" hidden>Hoàn tất polygon</button>
+        <button id="cancel" type="button" hidden>Hủy vẽ</button>
+        <span id="drawHint" hidden></span>
+      </div>
+    </section>
+
+    <aside class="review" data-pane="labels" aria-label="Duyệt nhãn">
+      <div class="review-head"><h2>Kiểm tra nhãn</h2><span id="maskCount">0 mask</span></div>
+      <label class="field">Vị trí hoặc buổi chụp
+        <input id="context" maxlength="80" autocomplete="off" disabled>
+      </label>
+      <label class="field">Lớp của mask đang chọn
+        <select id="maskClass" disabled></select>
+      </label>
+      <div id="masks" class="masks"><p class="empty">Chưa có mask để duyệt.</p></div>
+      <button id="remove" class="quiet" type="button" disabled>Loại mask đang chọn</button>
+      <div class="review-actions">
+        <button id="reject" class="quiet" type="button" disabled>Loại ảnh</button>
+        <button id="approve" class="primary" type="button" disabled>Duyệt ảnh và mask</button>
+      </div>
+      <p id="notice" class="notice error" role="status" hidden></p>
+    </aside>
+  </section><section id="learning-train" class="learning-page training-page" role="tabpanel" aria-labelledby="tab-train" hidden><section class="train-panel" aria-labelledby="trainTitle">
+        <h2 id="trainTitle">Huấn luyện thử</h2>
+        <p id="trainState" role="status">Đang kiểm tra số ảnh đã duyệt…</p>
+        <button id="train" type="button" disabled>Train và kiểm tra · tối đa 5 phút</button>
+        <div id="trainResult" class="train-result" hidden></div>
+      </section></section></div></main>
+</body>
+</html>

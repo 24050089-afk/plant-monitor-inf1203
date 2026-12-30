@@ -1,0 +1,56 @@
+# Local secrets and machine-specific settings
+**/.env
+**/.env.*
+**/.lan-token
+**/.esp32-key
+**/config.json
+**/local.properties
+**/*.jks
+**/*.keystore
+
+# Training data, private photos, model weights, and generated results
+smart-garden-brain/datasets/
+smart-garden-brain/runs/
+smart-garden-brain/logs/
+smart-garden-brain/.yolo-config/
+smart-garden-brain/esp32/build-*/
+smart-garden-brain/docs/previews/
+smart-garden-brain/docs/audits/
+smart-garden-brain/docs/reports/*
+!smart-garden-brain/docs/reports/CAMERA_LEAF_ADAPTATION_2026-12-17.md
+smart-garden-tester/data/
+LeafAnnotationStudio/project/
+LeafAnnotationStudio/source/
+LeafAnnotationStudio/weights/
+Docx/
+bien-tap-bao-cao-thuc-nghiem/
+**/*.pt
+**/*.pth
+**/*.onnx
+**/*.tflite
+**/*.zip
+**/*.csv
+**/*.jpg
+**/*.jpeg
+**/*.png
+
+# Local runtimes and build output
+.uv-python/
+**/.venv*/
+**/__pycache__/
+**/*.pyc
+**/.gradle/
+**/.gradle-user-home/
+**/.android-user-home/
+**/.android-sdk/
+**/.sdk-staging/
+**/build/
+**/*.apk
+**/*.iml
+**/.idea/
+
+# Submission documents stay on this computer
+*.docx
+*.pdf
+*.pptx
+~$*

@@ -1,0 +1,5 @@
+Flask>=3,<4
+opencv-python>=4.10,<6
+pyserial>=3.5,<4
+# Chỉ cần khi có weights YOLO cây ớt:
+# ultralytics>=8,<9
