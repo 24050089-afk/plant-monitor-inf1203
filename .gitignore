@@ -18,10 +18,8 @@ smart-garden-brain/docs/previews/
 smart-garden-brain/docs/audits/
 smart-garden-brain/docs/reports/*
 !smart-garden-brain/docs/reports/CAMERA_LEAF_ADAPTATION_2026-12-17.md
-smart-garden-tester/data/
-LeafAnnotationStudio/project/
-LeafAnnotationStudio/source/
-LeafAnnotationStudio/weights/
+smart-garden-tester/
+LeafAnnotationStudio/
 Docx/
 bien-tap-bao-cao-thuc-nghiem/
 **/*.pt

@@ -32,7 +32,7 @@ Số trái chỉ tính trong khung hình hiện tại. Không suy ra sản lư�
 
 Chọn **Mô phỏng tình huống** để giữ camera trực tiếp. Khi chọn một tình huống, cảm biến ảo tăng dần trong 30 giây từ số đo ESP gần nhất tới mức kịch bản và được đưa qua `Brain` cùng bộ điều khiển tự động; bơm/quạt thật có thể chạy theo ngưỡng và các giới hạn xung/cooldown sẵn có. Thiết bị chỉ tự chạy khi ESP sẵn sàng và xác nhận motor đã dừng. **Thoát mô phỏng** gửi lệnh dừng, chuyển về thủ công và khôi phục hiệu chuẩn; nếu trình duyệt mất heartbeat quá 10 giây, bộ điều khiển cũng tự dừng và về thủ công. Số đo mô phỏng không được ghi vào lịch sử cảm biến.
 
-Tự thu thập ảnh đã tắt. Khi cần phân tích, chọn **Tải ảnh gốc** ở mục Quan sát. Giữ vài ảnh rõ và mờ cùng góc, ghi khoảng cách, ánh sáng và vị trí lá bị bỏ sót. Tệp PNG tải về không có lớp màu và không đi vào hàng đợi học. [Công cụ duyệt cũ](../smart-garden-tester/README.md) vẫn giữ dữ liệu trước đây.
+Tự thu thập ảnh đã tắt. Khi cần phân tích, chọn **Tải ảnh gốc** ở mục Quan sát. Giữ vài ảnh rõ và mờ cùng góc, ghi khoảng cách, ánh sáng và vị trí lá bị bỏ sót. Tệp PNG tải về không có lớp màu và không đi vào hàng đợi học.
 
 ## Kiểm tra thay đổi
 
